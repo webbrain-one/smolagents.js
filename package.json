@@ -13,11 +13,12 @@
   },
   "files": [
     "dist/esm",
-    "dist/types"
+    "dist/types",
+    "dist/prompts"
   ],
   "scripts": {
     "build": "pnpm run clean && pnpm run build:esm && pnpm run build:types",
-    "build:esm": "tsc --project tsconfig.esm.json && tsc-alias -p tsconfig.esm.json -f -fe .js",
+    "build:esm": "tsc --project tsconfig.esm.json && tsc-alias -p tsconfig.esm.json -f -fe .js && cp -r src/prompts dist/prompts",
     "build:types": "tsc --project tsconfig.types.json && tsc-alias -p tsconfig.types.json",
     "build:watch": "tsc --project tsconfig.esm.json --watch",
     "dev": "tsx src/index.ts",
